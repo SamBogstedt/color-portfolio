@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sam Bogstedt | Color Grading Portfolio</title>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mobile.css">
   <style>
     body {
       margin: 0;
@@ -98,6 +99,57 @@
       text-decoration: none;
       font-weight: 600;
       color: #111;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 16px;
+      }
+
+      body > header > div:first-child {
+        padding: 16px !important;
+      }
+
+      body > header > div:first-child > div:nth-child(2) {
+        flex: 1;
+        margin-left: 0 !important;
+      }
+
+      .logo a img {
+        height: 64px !important;
+      }
+
+      .categories {
+        gap: 12px 20px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+        margin: 36px auto;
+        padding: 0 16px;
+      }
+
+      footer {
+        padding: 32px 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body > header > div:first-child {
+        gap: 8px;
+      }
+
+      body > header > div:first-child > div:nth-child(2) {
+        order: 3;
+        flex-basis: 100%;
+        margin-top: 8px;
+      }
+
+      .nav-links {
+        margin-left: auto;
+      }
     }
   </style>
 </head>
@@ -196,12 +248,27 @@
 
     <script>
   document.querySelectorAll('.categories a').forEach(link => {
+    link.setAttribute('aria-pressed', 'false');
+
     link.addEventListener('click', (e) => {
       e.preventDefault();
       const category = link.getAttribute('data-filter');
+      const isSelected = link.getAttribute('aria-pressed') === 'true';
+
+      document.querySelectorAll('.categories a').forEach(otherLink => {
+        otherLink.setAttribute('aria-pressed', 'false');
+      });
+
+      if (isSelected) {
+        document.querySelectorAll('.project-card').forEach(card => {
+          card.style.display = 'block';
+        });
+        return;
+      }
+
+      link.setAttribute('aria-pressed', 'true');
       document.querySelectorAll('.project-card').forEach(card => {
-        const matches = card.dataset.category === category;
-        card.style.display = matches || category === 'all' ? 'block' : 'none';
+        card.style.display = card.dataset.category === category ? 'block' : 'none';
       });
     });
   });
