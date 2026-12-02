@@ -18,6 +18,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      position: relative;
       padding: 30px 40px 20px;
       border-bottom: 1px solid #ddd;
     }
@@ -45,7 +46,10 @@
     }
 
     .page-title {
-      width: 100%;
+      position: absolute;
+      left: 50%;
+      width: auto;
+      transform: translateX(-50%);
       text-align: center;
       margin-top: 10px;
       line-height: 1.2;
@@ -62,7 +66,8 @@
     }
 
     .about-content {
-      max-width: 800px;
+      max-width: 900px;
+      box-sizing: border-box;
       margin: 60px auto;
       padding: 0 20px;
       font-size: 1rem;
@@ -95,23 +100,20 @@
       <span>Sam Bogstedt</span><br>
       <span>Color Grading Portfolio</span>
     </div>
-    <div class="nav-links" style="margin-left: auto;">
-      <a href="about.html">About</a>
-    </div>
   </header>
   
 
   <main>
-    <section class="about-content" style="display: flex; justify-content: space-between; align-items: flex-start; padding: 60px 40px;">
+    <section class="about-content" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; padding: 60px 40px;">
       <!-- Left side (Text content) -->
-      <div style="max-width: 60%; font-size: 1rem; line-height: 1.6; margin-right: 40px;">
+      <div style="width: 55%; max-width: 55%; font-size: 1rem; line-height: 1.6;">
         <p><strong>My name is Sam Bogstedt, from Stockholm, Sweden. Moved to the Netherlands in 2019 with my family, and went to The American School of The Hague and graduated in 2021. Shortly after I took a semester abroad where I studied filmmaking & screenwriting in Florence, Italy. I started at the Willem de Kooning Academy in Rotterdam where graduated in the summer of 2026. My focus is in Color Grading, but I like to engage in many disciplines in film.</strong></p>
         <p>What I am looking for most in a project is its value to bring something important to an audience. The importance that a project makes me see a subject in a different way. Approaching things in unconventional ways, more interesting ways is what drives me. Absurd imagery that tells the story in new perspectives is what inspires me in how to tell authentic stories that feel refreshing and interesting.</p>
         <p>I’m in my graduation year of Audio Visual Design. Currently I am working on my swedish graduation film "Olyckor I Tillvaron för en man som lider tyst", which will finish around end of June. After that I am applying to a color grading Master in the UK where I will develop my skills for the professional field!</p>
       </div>
       <!-- Right side (Image) -->
-      <div style="max-width: 40%;">
-        <img src="assets/about-image.jpg" alt="Sam Bogstedt" style="width: 200%; height: auto; border-radius: 30px;">
+      <div style="width: 35%; max-width: 360px;">
+        <img src="assets/about-image.jpg" alt="Sam Bogstedt" style="display: block; width: 100%; max-width: 360px; height: auto; border-radius: 30px;">
       </div>
     </section>
   </main>
@@ -127,5 +129,6 @@
     <p>&copy; 2026 Sam Bogstedt</p>
     <a href="https://mail.google.com/mail/?view=cm&to=contact.sambogstedt@gmail.com" target="_blank">Email Me!</a>
   </footer>
+  <script src="portfolio-enhancements.js" defer></script>
 </body>
 </html>
